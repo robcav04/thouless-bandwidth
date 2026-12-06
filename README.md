@@ -1,13 +1,24 @@
 # Harper's scaled band-length density and Thouless's bandwidth limit: Lean formalisation
 
 This repository is a Lean 4 formalisation, built on Mathlib, of the preprint
-*Harper's scaled band-length density and Thouless's bandwidth limit*
+[*Harper's scaled band-length density and Thouless's bandwidth limit*](preprint.pdf)
 (29 November 2026). Every numbered result of the preprint, with the assertions
 of its examples and remarks, is stated in Lean and proved by the preprint's own
 argument. The two questions of its Section 10 are open and are not formalised.
 
 The whole library builds with no `sorry`, and no declaration in it depends on an
 axiom beyond `propext`, `Classical.choice` and `Quot.sound`.
+
+## What is in this repository
+
+| File or folder | Contents |
+|---|---|
+| [`preprint.pdf`](preprint.pdf) | The preprint. |
+| [`HarperSquare/`](HarperSquare) | The Lean library. Its [README](HarperSquare/README.md) says what each file and folder contains. |
+| [`HarperSquare.lean`](HarperSquare.lean) | Imports the whole library. |
+| [`MAP.md`](MAP.md) | For each numbered item of the preprint, the Lean declarations that state and prove it. |
+| [`lakefile.toml`](lakefile.toml), [`lake-manifest.json`](lake-manifest.json), [`lean-toolchain`](lean-toolchain) | Build settings: the Lean version and the pinned Mathlib. |
+| [`LICENSE`](LICENSE) | Apache License 2.0. |
 
 ## Main results
 
@@ -48,18 +59,7 @@ On Windows, clone to a short path or run `git config --global core.longpaths tru
 first: some Mathlib paths exceed the 260-character limit, and the Mathlib checkout
 then fails with a bare `git exited with code 128`.
 
-## Layout
+## Licence
 
-All modules are under [`HarperSquare/`](HarperSquare). The objects of the
-preprint are defined in `Core.lean`, `SiteObjects.lean` and the `Preprint*.lean`
-modules; its statements are assembled in `Interfaces.lean`, `Supplement.lean`,
-`Reduction.lean` and `BandLaw.lean`; the proofs are grouped in the subfolders.
-`MAP.md` gives the place of every printed item.
-
-The modules in `HarperSquare/EnergyPeriodic/` and
-`HarperSquare/Foundations/Operator.lean` supply the almost Mathieu operator on
-ℓ²(ℤ), its transfer recurrences, the periodic spectral decomposition and
-Chambers' reduction of the periodic transfer product.
-
-The proofs follow the arguments of the preprint, which credits the published
-results they use.
+Apache License 2.0; see [`LICENSE`](LICENSE). The proofs follow the arguments of
+the preprint, which credits the published results they use.
